@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fashion Store </title>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-color: #f7f7f7;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .store {
+      max-width: 600px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .product {
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    .highlight {
+      background-color: #ffe6ea;
+      color: #b3002d;
+      font-weight: bold;
+    }
+
+    button {
+      margin: 5px 0;
+      padding: 10px 16px;
+      width: 100%;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background-color: #000;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    button:hover {
+      background-color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="storeTitle"> Fashion Store</h1>
+
+  <div class="store">
+
+    
+    <p id="tagline" class="product">Latest Trends Available</p>
+
+ 
+    <button onclick="changeContent()">Change Store Text</button>
+    <button onclick="changeStyle()">Highlight Offer</button>
+    <button onclick="addProduct()">Add New Product</button>
+    <button onclick="removeProduct()">Remove Product</button>
+  </div>
+
+  <script>
+  
+    const title = document.getElementById("storeTitle");
+    const tagline = document.getElementById("tagline");
+
+  
+    function changeContent() {
+      tagline.textContent = " Flat 50% OFF on Summer Collection!";
+      title.setAttribute("title", "Welcome to our Fashion Store");
+    }
+
+    function changeStyle() {
+      const products = document.querySelectorAll(".product");
+
+      products.forEach(product => {
+        product.classList.toggle("highlight");
+      });
+    }
+
+ 
+    function addProduct() {
+      const product = document.createElement("div");
+      product.className = "product";
+      product.id = "newProduct";
+      product.textContent = " New Arrival: Stylish Handbag";
+
+      document.querySelector(".store").appendChild(product);
+    }
+
+  
+    function removeProduct() {
+      const product = document.getElementById("newProduct");
+      if (product) {
+        product.remove();
+      } else {
+        alert("No product to remove!");
+      }
+    }
+  </script>
+
+</body>
+</html>
